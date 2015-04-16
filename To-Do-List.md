@@ -9,6 +9,7 @@ This page is an initial list of things to do and features to add. We can use it 
 
 * Emil
  * Get initial version of pipeline running in real time.  Initial functionality includes reading from the ring buffer, copying from host to GPU memory, converting to filter bank, summing polarizations, doing dedispersion transform, and simple search for high S/N pulses in output time series'.
+ * Run pipeline on DIFX nodes and check CPU and memory utilization and any interference with DIFX. Maybe also check GPU temperatures.
 
 * Julia
 
