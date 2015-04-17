@@ -13,6 +13,10 @@ This page is an initial list of things to do and features to add. We can use it 
  * Run pipeline on DIFX nodes and check CPU and memory utilization and any interference with DIFX. Maybe also check GPU temperatures.
 
 * Julia
+ * Reader and Writer: If connection with Messenger is lost, go back to listening for connection.
+ * Messenger: Before sending a command to Reader and Writer, check that the command socket is still open. If it's not, try to reestablish connection. If only the Reader of a Reader/Writer pair has gone down, send a STOP to the Writer of the pair; send START to both after the Reader is back up. 
+ * A daemon process to check that Messenger and all Reader and Writers are running and restart an instance if it has gone down. This daemon will need to run on all difx nodes and start at boot. 
+ * Messenger: send START to Reader and Writer on receiving an on-source alert; send STOP on receiving an off-source alert. (To try only if it turns out there's unmanageable RFI during slewing. Problems with alerts: the antenna-to-difx node mapping has to be reliably maintained at all times, not sure how this can be done automatically; alerts can occur at the wrong time, e.g. a stray off-source alert during an observation, or a mess of on-source/off-source alerts at the start and end of slewing.)
 
 * Fernando
 
